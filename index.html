@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17365d">
+<title>My Savings — 2027</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;padding:14px;max-width:900px;margin-inline:auto}
+header{background:#17365d;color:white;padding:18px;border-radius:18px;margin-bottom:12px}
+h1{font-size:1.35rem;margin:0 0 4px}header p{margin:0;color:#d9e5f5;font-size:.9rem}
+.summary{background:white;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #13294b0d}
+.label{font-size:.78rem;color:#667085;font-weight:650;letter-spacing:.04em}.total{font-size:2rem;font-weight:800;margin:2px 0 10px;color:#167344}
+.track{height:8px;background:#e8edf3;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:#16a34a}
+.stats{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:#667085;margin-top:8px}
+.tools{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:10px 13px;font-weight:650;background:#17365d;color:white;font-size:.9rem}
+button.secondary{background:#e6ebf2;color:#17365d}
+.tablewrap{background:white;border-radius:14px;overflow:auto;box-shadow:0 2px 10px #13294b0d}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:550px}
+th{position:sticky;top:0;background:#eaf0f8;color:#263b59;text-align:left;padding:10px 8px;white-space:nowrap}
+td{padding:8px;border-top:1px solid #edf0f4;white-space:nowrap}
+tr.saved{background:#effaf2}
+input[type=number]{width:78px;padding:7px 5px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#15803d}
+.target{display:flex;align-items:center;gap:6px}
+.money{font-variant-numeric:tabular-nums}
+footer{color:#667085;font-size:.78rem;padding:12px 2px}
+@media(max-width:600px){body{padding:10px}header{padding:15px}h1{font-size:1.2rem}.total{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<header><h1>💰 My Savings</h1><p>2027 · 365-day challenge · Save at your own pace</p></header>
+<section class="summary">
+  <div class="label">TOTAL SAVED</div>
+  <div class="total" id="total">₹0</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="stats"><span id="days">0 of 365 days saved</span><span>Base goal: ₹7,300</span></div>
+</section>
+<div class="tools">
+  <button id="todayBtn">Go to today</button>
+  <button class="secondary" id="exportBtn">Export CSV</button>
+  <button class="secondary" id="resetBtn">Reset tracker</button>
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Day</th><th>Date</th><th>Daily Target (₹20 fixed)</th><th>Extra Amount (₹)</th><th>Amount Saved</th><th>Cumulative Saved</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<footer>Your entries are saved in this browser on this device. Tick the fixed ₹20 target only when you saved the full ₹20. Enter any amount saved below ₹20 or any extra money in Extra Amount. Amount Saved = (₹20 if checked) + Extra Amount. Export a CSV backup occasionally. Clearing browser data may erase saved entries.</footer>
+<script>
+(() => {
+const KEY='mySavingsTracker2027_v2';
+const start=new Date(2027,0,1);
+const fmtDate=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+const rows=document.getElementById('rows');
+function dayKey(i){return 'd'+(i+1)}
+function amountFor(e){return (e&&e.checked?20:0)+Math.max(0,Number(e&&e.extra)||0)}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderTotals();}
+function render(){
+ rows.innerHTML='';
+ for(let i=0;i<365;i++){
+  const date=new Date(2027,0,1+i), key=dayKey(i), entry=data[key]||{checked:false,extra:0};
+  const tr=document.createElement('tr');tr.dataset.day=i+1;
+  const td1=document.createElement('td');td1.textContent=i+1;
+  const td2=document.createElement('td');td2.textContent=fmtDate(date);
+  const td3=document.createElement('td');td3.innerHTML='<div class="target"><input type="checkbox" aria-label="Mark fixed ₹20 target saved"> <strong>₹20</strong></div>';
+  const check=td3.querySelector('input[type=checkbox]');
+  check.checked=!!entry.checked;
+  const td4=document.createElement('td');
+  const extra=document.createElement('input');extra.type='number';extra.min='0';extra.step='1';extra.inputMode='decimal';extra.setAttribute('aria-label','Extra amount saved on day '+(i+1));extra.value=Number(entry.extra)||0;td4.appendChild(extra);
+  const td5=document.createElement('td');td5.className='money';const td6=document.createElement('td');td6.className='money';
+  function updateRow(){
+    data[key]={checked:check.checked,extra:Math.max(0,Number(extra.value)||0)};
+    const saved=amountFor(data[key]);td5.textContent=money(saved);
+    tr.classList.toggle('saved',saved>0);
+    let cumulative=0;
+    for(let j=0;j<=i;j++)cumulative+=amountFor(data[dayKey(j)]);
+    td6.textContent=money(cumulative);save();
+    let running=cumulative;
+    for(let j=i+1;j<365;j++){running+=amountFor(data[dayKey(j)]);const later=rows.querySelector('tr[data-day="'+(j+1)+'"]');if(later)later.cells[5].textContent=money(running);}
+  }
+  check.addEventListener('change',updateRow);extra.addEventListener('input',updateRow);
+  tr.append(td1,td2,td3,td4,td5,td6);rows.appendChild(tr);
+ }
+ let running=0;
+ [...rows.children].forEach((tr,i)=>{const e=data[dayKey(i)]||{checked:false,extra:0};running+=amountFor(e);tr.cells[4].textContent=money(amountFor(e));tr.cells[5].textContent=money(running);tr.classList.toggle('saved',amountFor(e)>0);});
+ renderTotals();
+}
+function renderTotals(){
+ let total=0,count=0;
+ for(let i=0;i<365;i++){const e=data[dayKey(i)];if(e&&amountFor(e)>0)count++;total+=amountFor(e);}
+ document.getElementById('total').textContent=money(total);
+ document.getElementById('days').textContent=count+' of 365 days with savings';
+ document.getElementById('fill').style.width=Math.min(100,total/7300*100)+'%';
+}
+document.getElementById('todayBtn').onclick=()=>{
+ const now=new Date();if(now.getFullYear()!==2027){alert('Your tracker runs from 01/01/2027 to 31/12/2027.');return}
+ const i=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);
+ const tr=rows.querySelector('tr[data-day="'+(i+1)+'"]');if(tr){tr.scrollIntoView({behavior:'smooth',block:'center'});tr.style.outline='2px solid #16a34a';setTimeout(()=>tr.style.outline='',1800)}
+};
+document.getElementById('exportBtn').onclick=()=>{
+ let lines=[['Day','Date','Daily Target Saved','Extra Amount','Amount Saved','Cumulative Saved']];
+ let running=0;
+ for(let i=0;i<365;i++){const e=data[dayKey(i)]||{checked:false,extra:0};const saved=amountFor(e);running+=saved;const d=new Date(2027,0,1+i);lines.push([i+1,fmtDate(d),e.checked?20:0,Number(e.extra)||0,saved,running]);}
+ const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='My_Savings_Tracker_2027.csv';a.click();URL.revokeObjectURL(a.href);
+};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Delete all saved entries from this tracker on this device? This cannot be undone.')){data={};save();render();}};
+render();
+})();
+</script>
+</body></html>
