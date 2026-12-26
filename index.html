@@ -6,32 +6,24 @@
 <meta name="theme-color" content="#17365d">
 <title>My Savings — 2027</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f4f6fa}
-*{box-sizing:border-box}body{margin:0;padding:14px;max-width:900px;margin-inline:auto}
-header{background:#17365d;color:white;padding:18px;border-radius:18px;margin-bottom:12px}
-h1{font-size:1.35rem;margin:0 0 4px}header p{margin:0;color:#d9e5f5;font-size:.9rem}
-.summary{background:white;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #13294b0d}
-.label{font-size:.78rem;color:#667085;font-weight:650;letter-spacing:.04em}.total{font-size:2rem;font-weight:800;margin:2px 0 10px;color:#167344}
-.track{height:8px;background:#e8edf3;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:#16a34a}
-.stats{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:#667085;margin-top:8px}
-.tools{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:10px 13px;font-weight:650;background:#17365d;color:white;font-size:.9rem}
-button.secondary{background:#e6ebf2;color:#17365d}
-.tablewrap{background:white;border-radius:14px;overflow:auto;box-shadow:0 2px 10px #13294b0d}
-table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:550px}
-th{position:sticky;top:0;background:#eaf0f8;color:#263b59;text-align:left;padding:10px 8px;white-space:nowrap}
-td{padding:8px;border-top:1px solid #edf0f4;white-space:nowrap}
-tr.saved{background:#effaf2}
-input[type=number]{width:78px;padding:7px 5px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#15803d}
-.target{display:flex;align-items:center;gap:6px}
-.money{font-variant-numeric:tabular-nums}
-footer{color:#667085;font-size:.78rem;padding:12px 2px}
-@media(max-width:600px){body{padding:10px}header{padding:15px}h1{font-size:1.2rem}.total{font-size:1.8rem}}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14233b;background:#f2f6fb;font-synthesis:none;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;padding:14px;max-width:1000px;margin-inline:auto;background:linear-gradient(180deg,#eaf4ff 0,#f5f8fc 320px,#f5f8fc 100%);min-height:100vh}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#102f50 0%,#145b68 65%,#16877b 100%);color:white;padding:23px 20px;border-radius:24px;margin-bottom:15px;box-shadow:0 12px 28px #123c5826}
+header:after{content:"";position:absolute;width:170px;height:170px;border:28px solid #ffffff12;border-radius:50%;right:-45px;top:-65px}
+h1{font-size:1.55rem;letter-spacing:-.03em;margin:0 0 7px;font-weight:800}header p{position:relative;z-index:1;margin:0;color:#d8f1f1;font-size:.9rem;line-height:1.45}
+.summary{background:#fff;border:1px solid #e5edf5;border-radius:22px;padding:19px;margin-bottom:14px;box-shadow:0 7px 24px #17324d0a}
+.label{font-size:.72rem;color:#718096;font-weight:800;letter-spacing:.12em}.total{font-size:2.45rem;line-height:1.15;letter-spacing:-.04em;font-weight:850;margin:5px 0 15px;color:#087f5b}
+.track{height:10px;background:#e9f0f5;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#16a085,#57c785);border-radius:99px;transition:width .25s ease}
+.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;color:#627186;margin-top:11px}.stats span{background:#f4f8fb;border-radius:10px;padding:7px 9px}
+.tools{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}button{border:0;border-radius:12px;padding:11px 14px;font-weight:750;background:#123f5a;color:white;font-size:.88rem;box-shadow:0 3px 8px #123f5a18}button:active{transform:scale(.98)}button.secondary{background:#fff;color:#1d4960;border:1px solid #dce7ef;box-shadow:none}button.danger{color:#9b3542;background:#fff0f1;border:1px solid #f6dadd;box-shadow:none}
+.tablewrap{background:white;border:1px solid #e4ebf2;border-radius:18px;overflow:auto;box-shadow:0 7px 24px #17324d0a;scrollbar-color:#b7cbd8 #f4f8fb}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.84rem;min-width:610px}th{position:sticky;top:0;background:#eaf4f7;color:#23465a;text-align:left;padding:13px 10px;white-space:nowrap;font-size:.75rem;letter-spacing:.025em}th:first-child{border-top-left-radius:14px}th:last-child{border-top-right-radius:14px}td{padding:11px 10px;border-top:1px solid #edf1f5;white-space:nowrap}tbody tr:nth-child(even){background:#fbfdff}tr.saved{background:#eafaf1!important}tr.saved td:first-child{box-shadow:inset 3px 0 #20a675}
+input[type=number]{width:88px;padding:9px 8px;border:1px solid #d3e0e8;background:#fbfdff;border-radius:10px;font:inherit;color:#14233b;outline:none}input[type=number]:focus{border-color:#1b9b86;box-shadow:0 0 0 3px #1b9b861c}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#0f9b72;cursor:pointer}.target{display:flex;align-items:center;gap:7px}.target strong{color:#23465a}.money{font-variant-numeric:tabular-nums;font-weight:650}footer{color:#718096;font-size:.77rem;line-height:1.6;padding:14px 3px 20px}
+@media(max-width:600px){body{padding:10px}header{padding:20px 17px;border-radius:21px}h1{font-size:1.38rem}.total{font-size:2.2rem}.summary{padding:16px;border-radius:19px}.tools{display:grid;grid-template-columns:1fr 1fr}.tools button:first-child{grid-column:1/-1}button{padding:12px 10px}.tablewrap{border-radius:15px}table{font-size:.8rem;min-width:590px}th,td{padding:11px 8px}}
 </style>
 </head>
 <body>
-<header><h1>💰 My Savings</h1><p>2027 · 365-day challenge · Save at your own pace</p></header>
+<header><h1>💰 My Savings</h1><p>2027 savings challenge · Small steps, steady progress.</p></header>
 <section class="summary">
   <div class="label">TOTAL SAVED</div>
   <div class="total" id="total">₹0</div>
@@ -41,7 +33,7 @@ footer{color:#667085;font-size:.78rem;padding:12px 2px}
 <div class="tools">
   <button id="todayBtn">Go to today</button>
   <button class="secondary" id="exportBtn">Export CSV</button>
-  <button class="secondary" id="resetBtn">Reset tracker</button>
+  <button class="danger" id="resetBtn">Reset tracker</button>
 </div>
 <div class="tablewrap">
 <table>
